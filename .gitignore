@@ -1,0 +1,56 @@
+# Datos locales y secretos
+data/*
+!data/.gitkeep
+.env
+.env.*
+*.key
+*.pem
+*.p12
+lan_token
+
+# Modelos y artefactos pesados
+models/*
+!models/.gitkeep
+**/*.gguf
+**/*.bin
+**/*.onnx
+**/*.safetensors
+**/*.pt
+**/*.pth
+**/*.glb
+!static/avatar/demon.glb
+**/*.gltf
+**/*.task
+**/*.wasm
+
+# Dependencias y builds
+node_modules/
+**/node_modules/
+dist/
+build/
+**/target/
+static/app/*
+!static/app/.gitkeep
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Binarios compilados
+bin/*
+!bin/.gitkeep
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.idea/
+.vscode/
+*.swp
+
+# Capturas y datos personales
+docs/screenshots/*.png
+docs/screenshots/*.jpg
+!docs/screenshots/.gitkeep
+REVISION-MANUAL.txt

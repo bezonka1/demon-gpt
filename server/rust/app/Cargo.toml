@@ -1,0 +1,28 @@
+[package]
+name = "demon-gpt"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+llm = ["dep:llama-cpp-2"]
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+chrono = "0.4"
+form_urlencoded = "1"
+indexmap = "2"
+libc = "0.2"
+llama-cpp-2 = { version = "0.1.161", features = ["cuda"], optional = true }
+percent-encoding = "2"
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+tokio-stream = "0.1"
+ureq = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[workspace]

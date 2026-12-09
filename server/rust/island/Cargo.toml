@@ -1,0 +1,38 @@
+[package]
+name = "demon-island"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "demon-island"
+path = "src/main.rs"
+
+[[bin]]
+name = "demon-hook"
+path = "src/bin/hook.rs"
+
+[dependencies]
+async-channel = "2"
+cairo-rs = { version = "0.18", features = ["png"] }
+chrono = "0.4"
+gdk = "0.18"
+gdk-pixbuf = "0.18"
+glib = "0.18"
+gtk = { version = "0.18", features = ["v3_24"] }
+gtk-layer-shell = { version = "0.8", features = ["v0_6"] }
+image = { version = "0.25", default-features = false, features = ["png", "pnm"] }
+indexmap = "2"
+libc = "0.2"
+pango = "0.18"
+percent-encoding = "2"
+regex = "1"
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = { version = "2", features = ["json"] }
+unicode-normalization = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[workspace]

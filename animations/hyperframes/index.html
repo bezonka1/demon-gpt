@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, height=360">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="demon.js"></script>
+<style>
+html,body{margin:0;width:1440px;height:360px;overflow:hidden;background:#0a0a0a}
+#main{position:relative;width:1440px;height:360px;overflow:hidden;background:#0a0a0a;font-family:monospace}
+#glow{position:absolute;left:0;top:0;width:1440px;height:360px;opacity:0;background:radial-gradient(ellipse 520px 300px at 210px 180px,#dc2626 0%,#7f1d1d 42%,transparent 100%)}
+#demon{position:absolute;left:39px;top:9px;width:342px;height:342px;image-rendering:pixelated}
+#title{position:absolute;left:430px;top:92px;font-size:112px;line-height:120px;font-weight:800;letter-spacing:18px;color:#f5f5f5}
+#title b{color:#dc2626}
+#sub{position:absolute;left:436px;top:222px;font-size:30px;line-height:40px;letter-spacing:4px;color:#a3a3a3}
+#bar{position:absolute;left:436px;top:276px;width:900px;height:6px;background:#dc2626;transform-origin:left center}
+#lines{position:absolute;left:0;top:0;width:1440px;height:360px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.26) 0 2px,transparent 2px 5px)}
+</style>
+</head>
+<body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="6" data-width="1440" data-height="360">
+  <div id="glow" class="clip" data-start="0" data-duration="6" data-track-index="0"></div>
+  <canvas id="demon" class="clip" width="340" height="340" data-start="0" data-duration="6" data-track-index="1"></canvas>
+  <div id="title" class="clip" data-start="0" data-duration="6" data-track-index="2">DEMON <b>CODE</b></div>
+  <div id="sub" class="clip" data-start="0" data-duration="6" data-track-index="3">Pídelo. Apruébalo. Hecho.</div>
+  <div id="bar" class="clip" data-start="0" data-duration="6" data-track-index="4"></div>
+  <div id="lines" class="clip" data-start="0" data-duration="6" data-track-index="5"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const ctx = document.getElementById("demon").getContext("2d");
+const clock = { t: 0 };
+const paint = () => {
+  const t = clock.t;
+  const state = t < 1.2 ? "thinking" : t < 2 ? "approval" : t < 4 ? "running" : "done";
+  DemonSprite.draw(ctx, { state, t, size: 340 });
+};
+const tl = gsap.timeline({ paused: true, onUpdate: paint });
+tl.to(clock, { t: 6, duration: 6, ease: "none" }, 0)
+  .fromTo("#main > *", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 0)
+  .fromTo("#glow", { opacity: 0 }, { opacity: 0.55, duration: 0.8 }, 0.1)
+  .fromTo("#title", { x: -36 }, { x: 0, duration: 0.7, ease: "power3.out" }, 0.25)
+  .fromTo("#sub", { y: 16 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0.55)
+  .fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 2.8, ease: "power2.inOut" }, 1.2)
+  .to("#main > *", { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, 5.5);
+paint();
+window.__timelines.main = tl;
+</script>
+</body>
+</html>

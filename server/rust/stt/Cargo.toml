@@ -1,0 +1,12 @@
+[package]
+name = "demon-stt"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+whisper-rs = "*"
+
+[profile.release]
+opt-level = 3
+
+[workspace]

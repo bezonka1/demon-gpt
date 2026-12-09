@@ -1,0 +1,318 @@
+# Demon GPT
+
+Asistente de IA **local-first** para Linux: chat con razonamiento visible, voz, avatar 3D,
+agente que ejecuta comandos en tu PC (con aprobación), navegador controlado por CDP, panel OSINT,
+skills y memoria, y una isla/notch de escritorio que reúne música, agentes, GitHub, mercado,
+Dota 2, Discord y audio.
+
+Todo corre en tu máquina. No hay telemetría ni cuentas: la app escucha en
+`http://127.0.0.1:6660` y habla con los modelos que tú tengas levantados.
+
+> Proyecto personal, pensado para Linux (Arch/CachyOS + Hyprland como entorno de referencia).
+> No está afiliado a OpenAI ni a ninguna empresa de IA. El nombre es solo un guiño.
+
+---
+
+## Qué es
+
+Demon GPT es una capa de interfaz y automatización sobre modelos locales. No incluye pesos de
+modelos ni claves: tú aportas el LLM, el STT y el TTS.
+
+- **Servidor:** Rust + [axum](https://github.com/tokio-rs/axum), un solo binario.
+- **Interfaz:** React 19 + Vite + Tailwind CSS v4, servida por el propio servidor.
+- **Isla/notch:** Rust + GTK3 + gtk-layer-shell (Wayland), siempre encima del escritorio.
+- **Voz:** whisper.cpp para STT, Piper o Fish Audio para TTS, palabra de activación.
+- **Modelo:** Hermes Agent + llama-server (recomendado) o llama.cpp embebido (feature `llm`).
+- **Avatar:** Three.js + MediaPipe (cara, manos y pose) para que el demonio te imite con la cámara.
+
+La idea es sencilla: un asistente que **ve tu escritorio, escucha, habla, recuerda y puede actuar**,
+pero que te pide permiso antes de ejecutar algo peligroso.
+
+---
+
+## Características
+
+### Chat
+- Streaming token a token con el razonamiento y las llamadas a herramientas en vivo.
+- Historial compartido entre el PC y el móvil (SSE, sin `localStorage`).
+- Espacios de trabajo: varios chats, cada uno con su carpeta y su sesión del agente.
+- Adjuntar o arrastrar archivos; si el navegador oculta la ruta, la app la localiza o la sube.
+- Modos de respuesta: agente, directo y Claude (opcional).
+- Esfuerzo de razonamiento (`none`, `low`, `medium`, `high`).
+- Detección de bucles de repetición y corte automático.
+- Voz: dictado, conversación en bucle con VAD, palabra de activación ("oye Demon"),
+  respuestas habladas y orbe/avatar animado según el estado.
+
+### Código
+- Pides algo en lenguaje natural y el modelo propone los comandos.
+- **Nada se ejecuta hasta que lo apruebas** en la interfaz.
+- Salida real de cada comando y resumen final.
+- Comandos peligrosos bloqueados y `sudo` convertido a `pkexec` para poder pedir contraseña
+  sin terminal.
+
+### Navegador
+- Vista en vivo del Brave del agente, por CDP (`Page.startScreencast`).
+- Pestañas, barra de URL, recarga y consola JavaScript.
+- Puedes mirar o tomar el control (ratón y teclado) sin salir de la app.
+
+### Avatar
+- Demonio 3D propio (GLB) con órbita, zoom y encuadre.
+- Seguimiento con la cámara local: cabeza, ojos, boca, brazos y dedos.
+- "Hablar con él" abre una conversación por voz con el avatar en pantalla.
+- Nada de vídeo sale de tu PC: MediaPipe corre en el navegador.
+
+### OSINT
+- Catálogo de recursos públicos (buscadores, dorks, leaks, IP/BGP, dominios, emails,
+  redes sociales, cripto, amenazas y CVE, etc.).
+- Detección del tipo de objetivo (email, dominio, IP, usuario, teléfono, wallet...) y plan de
+  búsqueda por categorías.
+- Lanzamiento de consultas en el navegador; la app no automatiza ataques.
+- Uso previsto: investigación autorizada, OSINT pasivo y reconocimiento propio.
+
+### Skills y memoria
+- Lee las skills de Hermes Agent (`~/.hermes/skills`) y las muestra por origen:
+  automáticas, tuyas o de serie.
+- Creación automática de skills tras tareas con herramientas (configurable).
+- Ver, inspeccionar y borrar (a papelera, no `rm`).
+- **Este repositorio no incluye skills personales.** Se leen del entorno de cada usuario.
+
+### Conocimiento
+- Enseñas pares pregunta/respuesta que se inyectan en el system prompt.
+- Base local en `data/knowledge.json`.
+- `finetune.py` opcional para QLoRA con Unsloth sobre esas entradas.
+
+### Estadísticas
+- Mensajes, entradas de voz, respuestas habladas, tokens, latencia media y último uso.
+- Estado de servicios y GPU.
+
+### Configuración
+- Estado de modelo, Hermes y app; uso de GPU.
+- Conectores MCP: añadir por URL o comando, activar/desactivar, probar y borrar.
+- Ajustes del agente: esfuerzo, turnos máximos, modo de aprobación, memoria y aprendizaje.
+- Preferencias de interfaz y acceso móvil por QR.
+
+### Isla / notch de escritorio
+Panel desplegable sobre Wayland con pestañas:
+- **Demon:** animación pixel-art del personaje y estado del asistente.
+- **Música:** MPRIS/`playerctl`, carátula, progreso, volumen, shuffle y loop.
+- **Agentes:** sesiones de Claude Code, Codex, Gemini CLI, OpenCode, Hermes, Cursor,
+  Antigravity, Copilot CLI, Amp y DeepSeek Harness; modelos locales de Ollama/LM Studio.
+- **Claude:** consumo de Claude Code, ventanas de 5 h y semanal, y **aprobación de permisos
+  desde el notch**.
+- **Dota 2:** GSI en vivo (héroes, picks/bans, counters, objetos, tiempos).
+- **Discord:** silenciar micrófono o ensordecer solo los flujos de voz.
+- **Audio:** mezclador por aplicación y volumen maestro (PipeWire/PulseAudio).
+- **GitHub:** tus PRs abiertos y los que te toca revisar (`gh`).
+- **Mercado:** BTC, ETH y SOL con variación 24 h.
+- **Foco:** temporizador de concentración.
+
+---
+
+## Arquitectura
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  Navegador (React + Vite + Tailwind)          Móvil (LAN / Tailscale)│
+│  Chat · Código · Navegador · Avatar · OSINT · Skills · Configuración │
+└───────────────┬──────────────────────────────────────────────────────┘
+                │ HTTP + SSE
+┌───────────────▼──────────────────────────────────────────────────────┐
+│  demon-gpt (Rust + axum)  ·  127.0.0.1:6660                          │
+│  hub.rs (chats/SSE) · agent.rs (prompt/plan) · llm.rs (backends)     │
+│  claude.rs · repeat.rs (anti-bucle) · store.rs · web.rs              │
+└───┬───────────────┬────────────────┬────────────────┬────────────────┘
+    │               │                │                │
+    ▼               ▼                ▼                ▼
+Hermes Agent    llama-server     whisper.cpp      Brave (CDP)
+:8642           :8090            demon-stt        :9222
+(35B, tools)    (modelo directo) (STT local)      navegador del agente
+
+┌──────────────────────────────────────────────────────────────────────┐
+│  demon-island (Rust + GTK3 + layer-shell)                            │
+│  notch siempre visible · panel: música, agentes, Claude, Dota, ...   │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+La isla y la interfaz web comparten el mismo servidor. La isla puede abrir el chat, pedir
+aprobaciones y reflejar el estado del asistente en tiempo real.
+
+### Módulos
+
+| Ruta | Qué hace |
+|---|---|
+| `server/rust/app` | Servidor HTTP, rutas, SSE, almacén, agente, LLM, Claude y anti-bucle. |
+| `server/rust/island` | Notch y panel GTK; servicios de música, agentes, Claude, Dota, audio, GitHub y mercado. |
+| `server/rust/stt` | Voz a texto con whisper.cpp. Binario aparte para liberar memoria al terminar. |
+| `ui/` | Interfaz React. `npm run build` escribe en `static/app/`. |
+| `admin/` | Puente a Hermes Agent: estado, servicios, MCP, skills y ajustes. |
+| `avatar/` | Avatar terminado (GLB). El pipeline privado de Blender no se incluye; ver `avatar/README.md`. |
+| `animations/` | Remotion/HyperFrames para la intro y la invocación. |
+| `finetune.py` | QLoRA opcional sobre la base de conocimiento. |
+| `tools/` | Exportador a repositorio público y utilidades. |
+
+### Flujo de una petición
+
+1. La UI envía el mensaje a `POST /api/chat/send`.
+2. `hub.rs` guarda el mensaje y lo emite por SSE a todas las pantallas.
+3. `agent.rs` decide si es charla o una acción; si hay acción, propone comandos.
+4. Si hay comandos, la UI los muestra y espera aprobación; solo entonces se ejecutan.
+5. En modo agente, `llm.rs` llama a Hermes Agent (que gestiona herramientas y contexto) y
+   reenvía razonamiento, pasos y texto por SSE.
+6. Al terminar, `store.rs` actualiza estadísticas y el hub persiste el chat.
+
+### Datos y rutas
+
+| Ruta | Contenido |
+|---|---|
+| `data/chats.json` | Chats y mensajes (local). |
+| `data/workspaces.json` | Carpetas de trabajo. |
+| `data/knowledge.json` | Base de conocimiento. |
+| `data/stats.json` | Estadísticas. |
+| `data/lan.json`, `data/lan_token` | Acceso móvil (desactivado por defecto). |
+| `data/uploads/` | Archivos subidos desde el navegador. |
+| `models/` | LLM, whisper y Piper (no se versionan). |
+| `static/app/` | Build de la UI. |
+| `static/avatar/`, `static/mediapipe/` | Avatar y modelos de seguimiento. |
+
+Variables de entorno útiles:
+
+| Variable | Por defecto | Uso |
+|---|---|---|
+| `DEMON_HOME` | `~/Projects/demon-gpt` | Raíz de datos, modelos y estáticos. |
+| `PORT` | `6660` | Puerto del servidor. |
+| `HERMES_URL` | `http://127.0.0.1:8642` | Gateway de Hermes Agent. |
+| `FISH_MODEL` | `s2.1-pro-free` | Modelo de Fish Audio. |
+| `WHISPER_MODEL` | `small` | Solo en el backend Python de referencia. |
+
+---
+
+## Requisitos
+
+- Linux. Referencia: Arch/CachyOS + Hyprland (la isla usa GTK layer-shell).
+- GPU NVIDIA + CUDA recomendada para el LLM (no obligatoria para la UI).
+- Rust estable (edition 2024) y Node.js 20+.
+- Python 3.11+ para el puente de administración.
+- `ffmpeg`, `playerctl`, `wpctl`/`pactl`, `gh`, `nvidia-smi` (según las funciones que uses).
+- GTK3 + `gtk-layer-shell` para la isla.
+- Brave (o Chromium) con CDP para la pestaña Navegador.
+- Pesos de modelo: no incluidos. Ver [docs/INSTALACION.md](docs/INSTALACION.md).
+
+---
+
+## Inicio rápido
+
+```bash
+git clone <tu-repo> demon-gpt
+cd demon-gpt
+
+# 1. Interfaz
+cd ui && npm install && npm run build && cd ..
+
+# 2. Servidor (sin LLM embebido: usa Hermes/llama-server)
+cd server/rust/app
+cargo build --release
+DEMON_HOME="$PWD/../../.." ./target/release/demon-gpt
+
+# 3. Abre http://127.0.0.1:6660
+```
+
+Para la isla:
+
+```bash
+cd server/rust/island
+cargo build --release
+DEMON_HOME="$PWD/../../.." ./target/release/demon-island
+```
+
+La guía completa (modelos, servicios systemd, Piper, whisper, Brave, Tailscale) está en
+[docs/INSTALACION.md](docs/INSTALACION.md).
+
+---
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [docs/INSTALACION.md](docs/INSTALACION.md) | Dependencias, modelos, systemd, Brave, móvil, problemas comunes. |
+| [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Módulos, flujo de una petición, API y decisiones de diseño. |
+| [docs/SEGURIDAD.md](docs/SEGURIDAD.md) | Modelo de confianza, ejecución de comandos, secretos y checklist. |
+| [docs/SKILLS.md](docs/SKILLS.md) | Formato de skills, carga, riesgos y cómo publicar una. |
+| [docs/PUBLICAR-OPEN-SOURCE.md](docs/PUBLICAR-OPEN-SOURCE.md) | Cómo publicar este repo sin filtrar datos. |
+| [SECURITY.md](SECURITY.md) | Cómo reportar una vulnerabilidad. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Normas para issues y pull requests. |
+| [NOTICE.md](NOTICE.md) | Créditos y licencias de terceros. |
+
+## Seguridad y privacidad
+
+Demon GPT puede ejecutar comandos y controlar aplicaciones. Eso es potente y peligroso.
+
+- El servidor escucha en `0.0.0.0` para el móvil, pero solo deja pasar a otras IPs si activas
+  el acceso móvil y presentas la clave. Sin eso, responde a loopback.
+- `TrustedHost` y comprobación de `Host` evitan DNS rebinding.
+- `POST /api/code/exec` **no tiene autenticación**: no expongas el puerto a Internet.
+- Los comandos propuestos se muestran antes de ejecutarse. Revisa siempre.
+- Hay una lista de comandos bloqueados, pero no es un sandbox.
+- El acceso móvil usa token + cookie `HttpOnly`. Para HTTPS fuera de casa, usa Tailscale
+  (o un proxy con TLS) y mantén la clave.
+- No hay telemetría. Las únicas salidas a Internet son las funciones que actives:
+  búsqueda web, fetch de URLs, GitHub (`gh`), CoinGecko, OpenDota, Fish Audio, Claude y
+  los servidores MCP que configures.
+
+Lee [docs/SEGURIDAD.md](docs/SEGURIDAD.md) antes de abrir la app a otro dispositivo.
+
+---
+
+## Qué NO incluye este repositorio
+
+Para poder publicarlo sin filtrar tu vida:
+
+- **Skills personales** (`~/.hermes/skills`, papelera y manifiestos). Se leen del entorno local.
+- **Chats, workspaces, conocimiento, estadísticas y uploads** (`data/`).
+- **Tokens y claves** (`data/lan_token`, `~/.hermes/.env`, `~/.config/fishaudio/key`,
+  `~/.config/demon-gpt/*`).
+- **Pesos de modelo** (`models/*.gguf`, `*.bin`, binarios de Piper).
+- **Scripts privados de Blender** del avatar (dependen de skills personales). En el repo
+  público solo va el GLB terminado y una nota en `avatar/README.md`.
+- **Avatar y animaciones generadas** si decides no publicarlos (`avatar/out`, `static/avatar`,
+  `animations/*/node_modules`).
+- **Binarios compilados** (`bin/`, `target/`).
+- **Historial de Git personal**: publica un repo nuevo y limpio, no el historial de tu máquina.
+
+El script [tools/export-open-source.sh](tools/export-open-source.sh) arma una carpeta limpia
+lista para `git init` y revisión. La lista de comprobación está en
+[docs/PUBLICAR-OPEN-SOURCE.md](docs/PUBLICAR-OPEN-SOURCE.md).
+
+---
+
+## Créditos
+
+- Interfaz construida sobre componentes adaptados de la comunidad:
+  Animated Tabs (@builduilabs), Spotlight Card (@jahed), Switch/Switch List (@sean0205),
+  Animated Dropdown (@Shatlyk1011), AI Message Bubble (@elements-), Code Block y
+  Thinking Reasoning (@kvnkld), Glass Sidebar (@deepraj21), Soft Blur In (@educalvolpz),
+  Chat Empty State (@arihantcodes), Border Beam (@appica-dev), Status Dot (@edwinvakayil),
+  Animated Tooltip (@dev.shejanmahamud), Copy Button (@motiondotdev).
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) como orquestador de agentes.
+- [llama.cpp](https://github.com/ggerganov/llama.cpp), [whisper.cpp](https://github.com/ggerganov/whisper.cpp),
+  [Piper](https://github.com/rhasspy/piper), [Three.js](https://threejs.org/),
+  [MediaPipe](https://developers.google.com/mediapipe), [Framer Motion](https://www.framer.com/motion/),
+  [Lucide](https://lucide.dev/).
+- [barehands](https://github.com/jaredrhod/barehands) es una integración opcional, no incluida.
+
+Cada dependencia conserva su licencia. Revisa `NOTICE` y los encabezados de los componentes
+antes de redistribuir.
+
+---
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE). Cambia la licencia si tu caso lo requiere (por ejemplo, si
+reutilizas código AGPL de terceros, tendrás que publicar también ese código bajo AGPL).
+
+---
+
+## Estado
+
+Proyecto personal en evolución. Las interfaces y los formatos de datos pueden cambiar sin aviso.
+Si algo no arranca, revisa [docs/INSTALACION.md](docs/INSTALACION.md) y los logs de
+`systemctl --user status demon-gpt`.
