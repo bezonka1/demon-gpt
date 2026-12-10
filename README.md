@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><a href="README.en.md">🇬🇧 English</a> · <b>🇪🇸 Español</b></p>
+
 <img src="docs/assets/demon-gpt-hero.jpg" alt="Demon GPT — Tu PC. Tus modelos. Tu IA." width="100%">
 
 <br>
