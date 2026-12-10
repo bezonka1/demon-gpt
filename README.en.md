@@ -24,11 +24,12 @@ Discord and audio.
 
 <p>
 <a href="#-security-and-privacy"><img alt="Local-first" src="https://img.shields.io/badge/LOCAL--FIRST-NO%20TELEMETRY-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
+<a href="#-uncensored"><img alt="Uncensored" src="https://img.shields.io/badge/UNCENSORED-100%25%20LOCAL-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
 <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRS-WELCOME-dc2626?style=for-the-badge&logo=github&logoColor=white&labelColor=0b0b10"></a>
 <a href="https://github.com/bezonka1/demon-gpt/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/bezonka1/demon-gpt?style=for-the-badge&color=dc2626&labelColor=0b0b10&logo=github&logoColor=white"></a>
 </p>
 
-<sub>No accounts · no cloud · no telemetry. The app listens on <code>http://127.0.0.1:6660</code>.</sub>
+<sub>No accounts · no cloud · no telemetry · no censorship. The app listens on <code>http://127.0.0.1:6660</code>.</sub>
 
 </div>
 
@@ -42,6 +43,10 @@ Discord and audio.
 <td align="center" width="25%">⚡<br><b>Agent</b><br><sub>Acts, but asks permission</sub></td>
 </tr>
 </table>
+
+> 🔓 **Uncensored by design.** The app ships no filters, moderation or word lists: there is
+> no cloud layer that blocks responses. What the model answers depends on the GGUF you load;
+> you can use aligned models or uncensored versions.
 
 > **Personal project in progress.** Built for Linux (Arch/CachyOS + Hyprland as the reference
 > environment). Not affiliated with OpenAI or any AI company: the name is just a nod.
@@ -79,6 +84,13 @@ act**, but asks for permission before running anything dangerous.
 - Repetition-loop detection and automatic cutoff.
 - Voice: dictation, VAD loop conversation, wake word ("hey Demon"), spoken replies and
   orb/avatar animation driven by state.
+
+### 🔓 Uncensored
+- **The app does not filter anything**: no moderation, no word lists, no topic blocking.
+- **No cloud**: nothing is sent to a provider that could trim or block the answer.
+- **You choose the model**: an aligned GGUF or an uncensored (abliterated) version; behavior
+  depends on the model you load, not on Demon GPT.
+- **Responsibility**: answers can be wrong or harsh. Use it with judgment.
 
 ### 🖥️ Code
 - Ask in natural language and the model proposes the commands.

@@ -24,11 +24,12 @@ Discord y audio.
 
 <p>
 <a href="#-seguridad-y-privacidad"><img alt="Local-first" src="https://img.shields.io/badge/LOCAL--FIRST-SIN%20TELEMETR%C3%8DA-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
+<a href="#-sin-censura"><img alt="Sin censura" src="https://img.shields.io/badge/SIN%20CENSURA-100%25%20LOCAL-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
 <a href="CONTRIBUTING.md"><img alt="PRs bienvenidas" src="https://img.shields.io/badge/PRS-BIENVENIDAS-dc2626?style=for-the-badge&logo=github&logoColor=white&labelColor=0b0b10"></a>
 <a href="https://github.com/bezonka1/demon-gpt/stargazers"><img alt="Estrellas" src="https://img.shields.io/github/stars/bezonka1/demon-gpt?style=for-the-badge&color=dc2626&labelColor=0b0b10&logo=github&logoColor=white"></a>
 </p>
 
-<sub>Sin cuentas · sin nube · sin telemetría. La app escucha en <code>http://127.0.0.1:6660</code>.</sub>
+<sub>Sin cuentas · sin nube · sin telemetría · sin censura. La app escucha en <code>http://127.0.0.1:6660</code>.</sub>
 
 </div>
 
@@ -42,6 +43,10 @@ Discord y audio.
 <td align="center" width="25%">⚡<br><b>Agente</b><br><sub>Actúa, pero te pide permiso</sub></td>
 </tr>
 </table>
+
+> 🔓 **Sin censura por diseño.** La app no incluye filtros, moderación ni listas de palabras:
+> no hay una capa en la nube que bloquee respuestas. Lo que responda el modelo depende del
+> GGUF que cargues; puedes usar modelos alineados o versiones sin censura.
 
 > **Proyecto personal en evolución.** Pensado para Linux (Arch/CachyOS + Hyprland como
 > entorno de referencia). No está afiliado a OpenAI ni a ninguna empresa de IA: el nombre
@@ -80,6 +85,13 @@ actuar**, pero que te pide permiso antes de ejecutar algo peligroso.
 - Detección de bucles de repetición y corte automático.
 - Voz: dictado, conversación en bucle con VAD, palabra de activación («oye Demon»),
   respuestas habladas y orbe/avatar animado según el estado.
+
+### 🔓 Sin censura
+- **La app no filtra nada**: ni moderación, ni listas de palabras, ni bloqueo por tema.
+- **No hay nube**: nada se envía a un proveedor que pueda recortar o bloquear la respuesta.
+- **Tú eliges el modelo**: un GGUF alineado o una versión sin censura (abliterated/uncensored);
+  el comportamiento depende del modelo que cargues, no de Demon GPT.
+- **Responsabilidad**: las respuestas pueden ser incorrectas o duras. Úsalo con criterio.
 
 ### 🖥️ Código
 - Pides algo en lenguaje natural y el modelo propone los comandos.
