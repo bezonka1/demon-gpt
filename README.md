@@ -1,38 +1,74 @@
-# Demon GPT
+<div align="center">
+
+<img src="docs/assets/demon-gpt-hero.jpg" alt="Demon GPT — Tu PC. Tus modelos. Tu IA." width="100%">
+
+<br>
+
+# DEMON GPT
+
+**Tu PC. Tus modelos. Tu IA.**
 
 Asistente de IA **local-first** para Linux: chat con razonamiento visible, voz, avatar 3D,
-agente que ejecuta comandos en tu PC (con aprobación), navegador controlado por CDP, panel OSINT,
-skills y memoria, y una isla/notch de escritorio que reúne música, agentes, GitHub, mercado,
-Dota 2, Discord y audio.
+agente que ejecuta comandos en tu PC (con aprobación), navegador controlado por CDP, OSINT,
+skills y memoria, y una isla/notch que reúne música, agentes, GitHub, mercado, Dota 2,
+Discord y audio.
 
-Todo corre en tu máquina. No hay telemetría ni cuentas: la app escucha en
-`http://127.0.0.1:6660` y habla con los modelos que tú tengas levantados.
+<p>
+<a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/LICENCIA-MIT-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
+<a href="https://www.rust-lang.org/"><img alt="Rust 2024" src="https://img.shields.io/badge/RUST-EDITION%202024-dc2626?style=for-the-badge&logo=rust&logoColor=white&labelColor=0b0b10"></a>
+<a href="https://react.dev/"><img alt="React 19" src="https://img.shields.io/badge/REACT-19-dc2626?style=for-the-badge&logo=react&logoColor=white&labelColor=0b0b10"></a>
+<a href="https://www.linux.org/"><img alt="Linux" src="https://img.shields.io/badge/LINUX-WAYLAND-dc2626?style=for-the-badge&logo=linux&logoColor=white&labelColor=0b0b10"></a>
+</p>
 
-> Proyecto personal, pensado para Linux (Arch/CachyOS + Hyprland como entorno de referencia).
-> No está afiliado a OpenAI ni a ninguna empresa de IA. El nombre es solo un guiño.
+<p>
+<a href="#-seguridad-y-privacidad"><img alt="Local-first" src="https://img.shields.io/badge/LOCAL--FIRST-SIN%20TELEMETR%C3%8DA-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
+<a href="CONTRIBUTING.md"><img alt="PRs bienvenidas" src="https://img.shields.io/badge/PRS-BIENVENIDAS-dc2626?style=for-the-badge&logo=github&logoColor=white&labelColor=0b0b10"></a>
+<a href="https://github.com/bezonka1/demon-gpt-preview/stargazers"><img alt="Estrellas" src="https://img.shields.io/github/stars/bezonka1/demon-gpt-preview?style=for-the-badge&color=dc2626&labelColor=0b0b10&logo=github&logoColor=white"></a>
+</p>
 
----
+<sub>Sin cuentas · sin nube · sin telemetría. La app escucha en <code>http://127.0.0.1:6660</code>.</sub>
 
-## Qué es
-
-Demon GPT es una capa de interfaz y automatización sobre modelos locales. No incluye pesos de
-modelos ni claves: tú aportas el LLM, el STT y el TTS.
-
-- **Servidor:** Rust + [axum](https://github.com/tokio-rs/axum), un solo binario.
-- **Interfaz:** React 19 + Vite + Tailwind CSS v4, servida por el propio servidor.
-- **Isla/notch:** Rust + GTK3 + gtk-layer-shell (Wayland), siempre encima del escritorio.
-- **Voz:** whisper.cpp para STT, Piper o Fish Audio para TTS, palabra de activación.
-- **Modelo:** Hermes Agent + llama-server (recomendado) o llama.cpp embebido (feature `llm`).
-- **Avatar:** Three.js + MediaPipe (cara, manos y pose) para que el demonio te imite con la cámara.
-
-La idea es sencilla: un asistente que **ve tu escritorio, escucha, habla, recuerda y puede actuar**,
-pero que te pide permiso antes de ejecutar algo peligroso.
+</div>
 
 ---
 
-## Características
+<table>
+<tr>
+<td align="center" width="25%">💻<br><b>Local-first</b><br><sub>Todo corre en tu máquina</sub></td>
+<td align="center" width="25%">🎙️<br><b>Voz real</b><br><sub>STT, TTS y palabra de activación</sub></td>
+<td align="center" width="25%">🧊<br><b>Avatar 3D</b><br><sub>Three.js + MediaPipe</sub></td>
+<td align="center" width="25%">⚡<br><b>Agente</b><br><sub>Actúa, pero te pide permiso</sub></td>
+</tr>
+</table>
 
-### Chat
+> **Proyecto personal en evolución.** Pensado para Linux (Arch/CachyOS + Hyprland como
+> entorno de referencia). No está afiliado a OpenAI ni a ninguna empresa de IA: el nombre
+> es solo un guiño.
+
+---
+
+## 😈 Qué es
+
+Demon GPT es una capa de interfaz y automatización sobre modelos locales. **No incluye pesos
+de modelos ni claves**: tú aportas el LLM, el STT y el TTS.
+
+| Pieza | Tecnología |
+|---|---|
+| **Servidor** | Rust + [axum](https://github.com/tokio-rs/axum), un solo binario |
+| **Interfaz** | React 19 + Vite + Tailwind CSS v4, servida por el propio servidor |
+| **Isla / notch** | Rust + GTK3 + gtk-layer-shell (Wayland), siempre encima del escritorio |
+| **Voz** | whisper.cpp para STT, Piper o Fish Audio para TTS, palabra de activación |
+| **Modelo** | Hermes Agent + llama-server (recomendado) o llama.cpp embebido (feature `llm`) |
+| **Avatar** | Three.js + MediaPipe (cara, manos y pose) para que el demonio te imite |
+
+La idea es sencilla: un asistente que **ve tu escritorio, escucha, habla, recuerda y puede
+actuar**, pero que te pide permiso antes de ejecutar algo peligroso.
+
+---
+
+## 🔥 Características
+
+### 💬 Chat
 - Streaming token a token con el razonamiento y las llamadas a herramientas en vivo.
 - Historial compartido entre el PC y el móvil (SSE, sin `localStorage`).
 - Espacios de trabajo: varios chats, cada uno con su carpeta y su sesión del agente.
@@ -40,77 +76,78 @@ pero que te pide permiso antes de ejecutar algo peligroso.
 - Modos de respuesta: agente, directo y Claude (opcional).
 - Esfuerzo de razonamiento (`none`, `low`, `medium`, `high`).
 - Detección de bucles de repetición y corte automático.
-- Voz: dictado, conversación en bucle con VAD, palabra de activación ("oye Demon"),
+- Voz: dictado, conversación en bucle con VAD, palabra de activación («oye Demon»),
   respuestas habladas y orbe/avatar animado según el estado.
 
-### Código
+### 🖥️ Código
 - Pides algo en lenguaje natural y el modelo propone los comandos.
 - **Nada se ejecuta hasta que lo apruebas** en la interfaz.
 - Salida real de cada comando y resumen final.
-- Comandos peligrosos bloqueados y `sudo` convertido a `pkexec` para poder pedir contraseña
+- Comandos peligrosos bloqueados y `sudo` convertido a `pkexec` para pedir contraseña
   sin terminal.
 
-### Navegador
+### 🌐 Navegador
 - Vista en vivo del Brave del agente, por CDP (`Page.startScreencast`).
 - Pestañas, barra de URL, recarga y consola JavaScript.
 - Puedes mirar o tomar el control (ratón y teclado) sin salir de la app.
 
-### Avatar
+### 🧊 Avatar
 - Demonio 3D propio (GLB) con órbita, zoom y encuadre.
 - Seguimiento con la cámara local: cabeza, ojos, boca, brazos y dedos.
-- "Hablar con él" abre una conversación por voz con el avatar en pantalla.
-- Nada de vídeo sale de tu PC: MediaPipe corre en el navegador.
+- «Hablar con él» abre una conversación por voz con el avatar en pantalla.
+- **Nada de vídeo sale de tu PC**: MediaPipe corre en el navegador.
 
-### OSINT
+### 🕵️ OSINT
 - Catálogo de recursos públicos (buscadores, dorks, leaks, IP/BGP, dominios, emails,
   redes sociales, cripto, amenazas y CVE, etc.).
-- Detección del tipo de objetivo (email, dominio, IP, usuario, teléfono, wallet...) y plan de
-  búsqueda por categorías.
+- Detección del tipo de objetivo (email, dominio, IP, usuario, teléfono, wallet…) y plan
+  de búsqueda por categorías.
 - Lanzamiento de consultas en el navegador; la app no automatiza ataques.
 - Uso previsto: investigación autorizada, OSINT pasivo y reconocimiento propio.
 
-### Skills y memoria
+### 🧠 Skills y memoria
 - Lee las skills de Hermes Agent (`~/.hermes/skills`) y las muestra por origen:
   automáticas, tuyas o de serie.
 - Creación automática de skills tras tareas con herramientas (configurable).
 - Ver, inspeccionar y borrar (a papelera, no `rm`).
 - **Este repositorio no incluye skills personales.** Se leen del entorno de cada usuario.
 
-### Conocimiento
+### 📚 Conocimiento
 - Enseñas pares pregunta/respuesta que se inyectan en el system prompt.
 - Base local en `data/knowledge.json`.
 - `finetune.py` opcional para QLoRA con Unsloth sobre esas entradas.
 
-### Estadísticas
+### 📊 Estadísticas
 - Mensajes, entradas de voz, respuestas habladas, tokens, latencia media y último uso.
 - Estado de servicios y GPU.
 
-### Configuración
+### ⚙️ Configuración
 - Estado de modelo, Hermes y app; uso de GPU.
 - Conectores MCP: añadir por URL o comando, activar/desactivar, probar y borrar.
 - Ajustes del agente: esfuerzo, turnos máximos, modo de aprobación, memoria y aprendizaje.
 - Preferencias de interfaz y acceso móvil por QR.
 
-### Isla / notch de escritorio
+### 🎛️ Isla / notch de escritorio
 Panel desplegable sobre Wayland con pestañas:
-- **Demon:** animación pixel-art del personaje y estado del asistente.
-- **Música:** MPRIS/`playerctl`, carátula, progreso, volumen, shuffle y loop.
-- **Agentes:** sesiones de Claude Code, Codex, Gemini CLI, OpenCode, Hermes, Cursor,
-  Antigravity, Copilot CLI, Amp y DeepSeek Harness; modelos locales de Ollama/LM Studio.
-- **Claude:** consumo de Claude Code, ventanas de 5 h y semanal, y **aprobación de permisos
-  desde el notch**.
-- **Dota 2:** GSI en vivo (héroes, picks/bans, counters, objetos, tiempos).
-- **Discord:** silenciar micrófono o ensordecer solo los flujos de voz.
-- **Audio:** mezclador por aplicación y volumen maestro (PipeWire/PulseAudio).
-- **GitHub:** tus PRs abiertos y los que te toca revisar (`gh`).
-- **Mercado:** BTC, ETH y SOL con variación 24 h.
-- **Foco:** temporizador de concentración.
+
+| Pestaña | Qué hace |
+|---|---|
+| **Demon** | Animación pixel-art del personaje y estado del asistente. |
+| **Música** | MPRIS/`playerctl`, carátula, progreso, volumen, shuffle y loop. |
+| **Agentes** | Claude Code, Codex, Gemini CLI, OpenCode, Hermes, Cursor, Antigravity, Copilot CLI, Amp y DeepSeek Harness; modelos locales de Ollama/LM Studio. |
+| **Claude** | Consumo de Claude Code, ventanas de 5 h y semanal, y **aprobación de permisos desde el notch**. |
+| **Dota 2** | GSI en vivo (héroes, picks/bans, counters, objetos, tiempos). |
+| **Discord** | Silenciar micrófono o ensordecer solo los flujos de voz. |
+| **Audio** | Mezclador por aplicación y volumen maestro (PipeWire/PulseAudio). |
+| **GitHub** | Tus PRs abiertos y los que te toca revisar (`gh`). |
+| **Mercado** | BTC, ETH y SOL con variación 24 h. |
+| **Foco** | Temporizador de concentración. |
 
 ---
 
-## Arquitectura
+## 🏗️ Arquitectura
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────────┐
 │  Navegador (React + Vite + Tailwind)          Móvil (LAN / Tailscale)│
 │  Chat · Código · Navegador · Avatar · OSINT · Skills · Configuración │
@@ -136,7 +173,33 @@ Hermes Agent    llama-server     whisper.cpp      Brave (CDP)
 La isla y la interfaz web comparten el mismo servidor. La isla puede abrir el chat, pedir
 aprobaciones y reflejar el estado del asistente en tiempo real.
 
-### Módulos
+### Flujo de una petición
+
+1. La UI envía el mensaje a `POST /api/chat/send`.
+2. `hub.rs` guarda el mensaje y lo emite por SSE a todas las pantallas.
+3. `agent.rs` decide si es charla o una acción; si hay acción, propone comandos.
+4. Si hay comandos, la UI los muestra y espera aprobación; solo entonces se ejecutan.
+5. En modo agente, `llm.rs` llama a Hermes Agent (que gestiona herramientas y contexto) y
+   reenvía razonamiento, pasos y texto por SSE.
+6. Al terminar, `store.rs` actualiza estadísticas y el hub persiste el chat.
+
+---
+
+## 🗂️ Estructura del repositorio
+
+```text
+demon-gpt/
+├── server/rust/app/       Servidor HTTP, SSE, agente, LLM, Claude y anti-bucle
+├── server/rust/island/    Notch y panel GTK (música, agentes, Dota, audio, GitHub…)
+├── server/rust/stt/       Voz a texto con whisper.cpp
+├── ui/                    Interfaz React (npm run build → static/app/)
+├── admin/                 Puente a Hermes Agent: estado, servicios, MCP, skills
+├── avatar/                Avatar terminado (GLB) + notas del pipeline
+├── animations/            Remotion/HyperFrames para intro e invocación
+├── docs/                  Instalación, arquitectura, seguridad, skills, publicación
+├── tools/                 Exportador a repositorio público y utilidades
+└── finetune.py            QLoRA opcional sobre la base de conocimiento
+```
 
 | Ruta | Qué hace |
 |---|---|
@@ -149,16 +212,6 @@ aprobaciones y reflejar el estado del asistente en tiempo real.
 | `animations/` | Remotion/HyperFrames para la intro y la invocación. |
 | `finetune.py` | QLoRA opcional sobre la base de conocimiento. |
 | `tools/` | Exportador a repositorio público y utilidades. |
-
-### Flujo de una petición
-
-1. La UI envía el mensaje a `POST /api/chat/send`.
-2. `hub.rs` guarda el mensaje y lo emite por SSE a todas las pantallas.
-3. `agent.rs` decide si es charla o una acción; si hay acción, propone comandos.
-4. Si hay comandos, la UI los muestra y espera aprobación; solo entonces se ejecutan.
-5. En modo agente, `llm.rs` llama a Hermes Agent (que gestiona herramientas y contexto) y
-   reenvía razonamiento, pasos y texto por SSE.
-6. Al terminar, `store.rs` actualiza estadísticas y el hub persiste el chat.
 
 ### Datos y rutas
 
@@ -186,7 +239,7 @@ Variables de entorno útiles:
 
 ---
 
-## Requisitos
+## 📦 Requisitos
 
 - Linux. Referencia: Arch/CachyOS + Hyprland (la isla usa GTK layer-shell).
 - GPU NVIDIA + CUDA recomendada para el LLM (no obligatoria para la UI).
@@ -199,10 +252,10 @@ Variables de entorno útiles:
 
 ---
 
-## Inicio rápido
+## 🚀 Inicio rápido
 
 ```bash
-git clone <tu-repo> demon-gpt
+git clone https://github.com/bezonka1/demon-gpt-preview.git demon-gpt
 cd demon-gpt
 
 # 1. Interfaz
@@ -229,7 +282,7 @@ La guía completa (modelos, servicios systemd, Piper, whisper, Brave, Tailscale)
 
 ---
 
-## Documentación
+## 📖 Documentación
 
 | Documento | Contenido |
 |---|---|
@@ -242,7 +295,9 @@ La guía completa (modelos, servicios systemd, Piper, whisper, Brave, Tailscale)
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Normas para issues y pull requests. |
 | [NOTICE.md](NOTICE.md) | Créditos y licencias de terceros. |
 
-## Seguridad y privacidad
+---
+
+## 🔒 Seguridad y privacidad
 
 Demon GPT puede ejecutar comandos y controlar aplicaciones. Eso es potente y peligroso.
 
@@ -250,11 +305,11 @@ Demon GPT puede ejecutar comandos y controlar aplicaciones. Eso es potente y pel
   el acceso móvil y presentas la clave. Sin eso, responde a loopback.
 - `TrustedHost` y comprobación de `Host` evitan DNS rebinding.
 - `POST /api/code/exec` **no tiene autenticación**: no expongas el puerto a Internet.
-- Los comandos propuestos se muestran antes de ejecutarse. Revisa siempre.
+- Los comandos propuestos se muestran antes de ejecutarse. **Revisa siempre.**
 - Hay una lista de comandos bloqueados, pero no es un sandbox.
 - El acceso móvil usa token + cookie `HttpOnly`. Para HTTPS fuera de casa, usa Tailscale
   (o un proxy con TLS) y mantén la clave.
-- No hay telemetría. Las únicas salidas a Internet son las funciones que actives:
+- **No hay telemetría.** Las únicas salidas a Internet son las funciones que actives:
   búsqueda web, fetch de URLs, GitHub (`gh`), CoinGecko, OpenDota, Fish Audio, Claude y
   los servidores MCP que configures.
 
@@ -262,9 +317,9 @@ Lee [docs/SEGURIDAD.md](docs/SEGURIDAD.md) antes de abrir la app a otro disposit
 
 ---
 
-## Qué NO incluye este repositorio
+## 🚫 Qué NO incluye este repositorio
 
-Para poder publicarlo sin filtrar tu vida:
+Para poder publicarlo sin filtrar datos personales:
 
 - **Skills personales** (`~/.hermes/skills`, papelera y manifiestos). Se leen del entorno local.
 - **Chats, workspaces, conocimiento, estadísticas y uploads** (`data/`).
@@ -276,7 +331,7 @@ Para poder publicarlo sin filtrar tu vida:
 - **Avatar y animaciones generadas** si decides no publicarlos (`avatar/out`, `static/avatar`,
   `animations/*/node_modules`).
 - **Binarios compilados** (`bin/`, `target/`).
-- **Historial de Git personal**: publica un repo nuevo y limpio, no el historial de tu máquina.
+- **Historial de Git personal**: se publica un repo nuevo y limpio, no el historial de tu máquina.
 
 El script [tools/export-open-source.sh](tools/export-open-source.sh) arma una carpeta limpia
 lista para `git init` y revisión. La lista de comprobación está en
@@ -284,7 +339,7 @@ lista para `git init` y revisión. La lista de comprobación está en
 
 ---
 
-## Créditos
+## 🩸 Créditos
 
 - Interfaz construida sobre componentes adaptados de la comunidad:
   Animated Tabs (@builduilabs), Spotlight Card (@jahed), Switch/Switch List (@sean0205),
@@ -304,15 +359,20 @@ antes de redistribuir.
 
 ---
 
-## Licencia
+## 📜 Licencia
 
 MIT. Ver [LICENSE](LICENSE). Cambia la licencia si tu caso lo requiere (por ejemplo, si
 reutilizas código AGPL de terceros, tendrás que publicar también ese código bajo AGPL).
 
 ---
 
-## Estado
+## 🚧 Estado
 
-Proyecto personal en evolución. Las interfaces y los formatos de datos pueden cambiar sin aviso.
-Si algo no arranca, revisa [docs/INSTALACION.md](docs/INSTALACION.md) y los logs de
+Proyecto personal en evolución. Las interfaces y los formatos de datos pueden cambiar sin
+aviso. Si algo no arranca, revisa [docs/INSTALACION.md](docs/INSTALACION.md) y los logs de
 `systemctl --user status demon-gpt`.
+
+<div align="center">
+<br>
+<sub><b>DEMON GPT</b> · hecho con 🩸 en Linux · sin nube, sin cuentas, sin telemetría</sub>
+</div>
