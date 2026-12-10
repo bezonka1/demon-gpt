@@ -23,7 +23,7 @@ Discord y audio.
 <p>
 <a href="#-seguridad-y-privacidad"><img alt="Local-first" src="https://img.shields.io/badge/LOCAL--FIRST-SIN%20TELEMETR%C3%8DA-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
 <a href="CONTRIBUTING.md"><img alt="PRs bienvenidas" src="https://img.shields.io/badge/PRS-BIENVENIDAS-dc2626?style=for-the-badge&logo=github&logoColor=white&labelColor=0b0b10"></a>
-<a href="https://github.com/bezonka1/demon-gpt-preview/stargazers"><img alt="Estrellas" src="https://img.shields.io/github/stars/bezonka1/demon-gpt-preview?style=for-the-badge&color=dc2626&labelColor=0b0b10&logo=github&logoColor=white"></a>
+<a href="https://github.com/bezonka1/demon-gpt/stargazers"><img alt="Estrellas" src="https://img.shields.io/github/stars/bezonka1/demon-gpt?style=for-the-badge&color=dc2626&labelColor=0b0b10&logo=github&logoColor=white"></a>
 </p>
 
 <sub>Sin cuentas · sin nube · sin telemetría. La app escucha en <code>http://127.0.0.1:6660</code>.</sub>
@@ -242,7 +242,9 @@ Variables de entorno útiles:
 ## 📦 Requisitos
 
 - Linux. Referencia: Arch/CachyOS + Hyprland (la isla usa GTK layer-shell).
-- GPU NVIDIA + CUDA recomendada para el LLM (no obligatoria para la UI).
+- GPU NVIDIA + CUDA recomendada para el LLM (no obligatoria para la UI). Para un modelo
+  7-8B en 4 bits, **8 GB de VRAM** como mínimo; **12-16 GB** recomendados.
+- **16 GB de RAM** como mínimo; **32 GB** recomendados.
 - Rust estable (edition 2024) y Node.js 20+.
 - Python 3.11+ para el puente de administración.
 - `ffmpeg`, `playerctl`, `wpctl`/`pactl`, `gh`, `nvidia-smi` (según las funciones que uses).
@@ -252,10 +254,60 @@ Variables de entorno útiles:
 
 ---
 
+## 🧮 Modelos y hardware
+
+Demon GPT **no incluye pesos de modelos**. Un modelo es la red neuronal ya entrenada: un
+archivo (normalmente `.gguf`) con miles de millones de parámetros que, dado un texto, predice
+el siguiente token. El número que ves en el nombre (3B, 8B, 35B) son los parámetros: más
+parámetros suelen dar más capacidad, pero también piden más memoria y van más lentos.
+
+### ¿Qué es «súper cuantizado»?
+
+La cuantización guarda los pesos con menos bits para que ocupen menos memoria. Un modelo
+«súper cuantizado listo para 8 GB de VRAM» es un GGUF de 3-4 bits ajustado para que el modelo,
+el contexto y el escritorio quepan en 8 GB. No es magia: se cambia algo de calidad por poder
+ejecutarlo en una GPU pequeña.
+
+| Cuantización | Bits por peso | Un 8B ocupa | Calidad |
+|---|---:|---:|---|
+| FP16 | 16 | ~16 GB | referencia |
+| Q8_0 | 8 | ~8,5 GB | casi idéntica |
+| Q5_K_M | 5 | ~5,7 GB | muy buena |
+| **Q4_K_M** | 4 | **~4,9 GB** | **buen equilibrio** |
+| IQ3 / Q3_K_M | 3 | ~3,8 GB | aceptable, se nota |
+| IQ2 | 2 | ~2,7 GB | último recurso |
+
+Un 7-8B en Q4_K_M sigue siendo útil para chat, código y herramientas. Por debajo de 3 bits
+la pérdida de calidad se nota bastante.
+
+### Mínimos y recomendados
+
+| | Mínimo | Recomendado |
+|---|---|---|
+| **VRAM** | **8 GB** (7-8B Q4, contexto 4-8k) | **12-16 GB** (8B Q5/Q6 o 14B Q4) |
+| **RAM** | **16 GB** | **32 GB** |
+| **CPU** | 4 núcleos modernos | 8 núcleos |
+| **Disco** | 10 GB libres | 30-50 GB (varios modelos) |
+
+- **6 GB de VRAM:** 7-8B en IQ3/Q3, o Q4 con contexto corto y offload parcial. Funciona, pero
+  más lento.
+- **4 GB de VRAM:** solo modelos de 3B o menos; para 7-8B hay que descargar capas a la RAM y
+  la velocidad cae mucho.
+- **Sin GPU:** 16 GB de RAM mínimo para un 7B Q4 y 32 GB recomendados; unos pocos tokens por
+  segundo.
+- **Contexto:** también ocupa VRAM. Duplicar la ventana puede sumar 1-3 GB según el modelo;
+  si te quedas corto, baja el contexto antes que la cuantización.
+- **Modelos grandes:** el 35B del diagrama ronda los 20-22 GB en Q4. Para 8 GB usa un 7-8B.
+
+> Cada modelo tiene su propia licencia de uso. Revisa la del GGUF que descargues antes de
+> usarlo o redistribuirlo.
+
+---
+
 ## 🚀 Inicio rápido
 
 ```bash
-git clone https://github.com/bezonka1/demon-gpt-preview.git demon-gpt
+git clone https://github.com/bezonka1/demon-gpt.git demon-gpt
 cd demon-gpt
 
 # 1. Interfaz
