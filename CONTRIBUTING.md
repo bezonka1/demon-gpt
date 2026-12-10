@@ -42,4 +42,6 @@ Si tocas la seguridad o la ejecución de comandos, explica el impacto en el PR.
 
 ## Licencia
 
-Al contribuir aceptas que tu aporte se publique bajo la licencia del proyecto (MIT).
+Al contribuir aceptas que tu aporte se publique bajo la licencia del proyecto
+(PolyForm Noncommercial 1.0.0). Es decir: cualquiera podrá usar y modificar el código para
+fines no comerciales, pero nadie podrá venderlo ni explotarlo comercialmente.

@@ -1,6 +1,10 @@
 # Créditos y avisos de terceros
 
-Demon GPT combina código propio con componentes de la comunidad. Cada componente conserva
+El código original de Demon GPT se publica bajo la **PolyForm Noncommercial License 1.0.0**
+(uso y modificación permitidos para fines no comerciales; venta y explotación comercial no
+permitidas). Ver [LICENSE](LICENSE).
+
+Demon GPT combina ese código propio con componentes de la comunidad. Cada componente conserva
 su licencia original. Este archivo resume la procedencia; revisa los encabezados de cada
 archivo antes de redistribuir.
 

@@ -14,7 +14,7 @@ skills y memoria, y una isla/notch que reúne música, agentes, GitHub, mercado,
 Discord y audio.
 
 <p>
-<a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/LICENCIA-MIT-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
+<a href="LICENSE"><img alt="Licencia no comercial" src="https://img.shields.io/badge/LICENCIA-NO%20COMERCIAL-dc2626?style=for-the-badge&labelColor=0b0b10"></a>
 <a href="https://www.rust-lang.org/"><img alt="Rust 2024" src="https://img.shields.io/badge/RUST-EDITION%202024-dc2626?style=for-the-badge&logo=rust&logoColor=white&labelColor=0b0b10"></a>
 <a href="https://react.dev/"><img alt="React 19" src="https://img.shields.io/badge/REACT-19-dc2626?style=for-the-badge&logo=react&logoColor=white&labelColor=0b0b10"></a>
 <a href="https://www.linux.org/"><img alt="Linux" src="https://img.shields.io/badge/LINUX-WAYLAND-dc2626?style=for-the-badge&logo=linux&logoColor=white&labelColor=0b0b10"></a>
@@ -361,8 +361,18 @@ antes de redistribuir.
 
 ## 📜 Licencia
 
-MIT. Ver [LICENSE](LICENSE). Cambia la licencia si tu caso lo requiere (por ejemplo, si
-reutilizas código AGPL de terceros, tendrás que publicar también ese código bajo AGPL).
+[PolyForm Noncommercial 1.0.0](LICENSE). En corto:
+
+- ✅ Puedes **usar, estudiar, modificar y compartir** el código para fines **no comerciales**.
+- ✅ Puedes hacer tus propias versiones y publicarlas con la misma licencia.
+- ❌ **No puedes venderlo** ni usarlo en un producto o servicio comercial.
+- ❌ No puedes relicenciarlo como propietario ni quitar los avisos de copyright.
+
+Si quieres usarlo con fines comerciales, necesitas un permiso aparte del autor.
+
+Los componentes de terceros que incluye el proyecto (React, axum, Three.js, etc.) conservan
+sus propias licencias, normalmente MIT; esta licencia solo cubre el código original de
+Demon GPT. Ver [NOTICE.md](NOTICE.md).
 
 ---
 
